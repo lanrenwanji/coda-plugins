@@ -25,26 +25,39 @@ Coda 本体已经把手势、歌词与封面流做得很完整。这个仓库做
 | **插件收纳** | 2.53 | `CodaPluginShelf.dylib` | `Frameworks/` | 设置页统一入口、插件列表、联网检测更新 |
 | **车机播放** | 1.0 | `CodaAutoPlay.dylib` | `Frameworks/` | 上车自动续播、蓝牙与车机路由切换时补播放 |
 | **灵动岛实时活动** | 1.19+ | `CodaLiveActivity.dylib` | `Frameworks/` | 锁屏、灵动岛与 CarPlay 仪表盘显示歌曲、封面、逐句歌词与实时频谱 |
-| **CodaTweak** | 2.0+ | `CodaTweak.dylib` | `Frameworks/` | 多平台账号与播放增强、底栏圆形封面、诊断页、更新检查 |
+| **CodaTweak** | 2.0+ | `CodaTweak.dylib` | `Frameworks/` | 多平台账号与播放增强、底栏圆形封面、播放器小组件、诊断页、更新检查 |
 | **歌词增强** | 1.76+ | `CodaLyrics.dylib` | App 根目录 | 七源歌词、AMLL 逐字、翻译与罗马音 |
-| **灵动岛扩展** | — | `CodaPluginsLiveActivity.appex` | `PlugIns/` | 锁屏 / 灵动岛卡片与 CarPlay 小尺寸活动界面本体 |
+| **灵动岛扩展** | — | `CodaLiveActivity.appex.zip` | `PlugIns/` | 锁屏 / 灵动岛卡片与 CarPlay 小尺寸活动界面本体 |
+| **CodaTweak 小组件** | 2.0 | `CodaWidget-v2.0.appex.zip` | `PlugIns/` | 播放器小组件（小号 / 中号），与 `CodaTweak.dylib` 配套 |
 
 主程序会写入 6 条 `LC_LOAD_DYLIB`，缺一个对应的功能就不加载；重签时请保留 `PlugIns/` 里的扩展，别把 `appex` 丢了。
 
 ## 两个安装包，按需选择。
 
-Releases 里每个版本会同时带上两个 IPA（当前为 v99）：
+Releases 里每个版本会同时带上两个 IPA（当前为 v100）：
 
 | 文件 | 本体 | 构建号 | 快捷指令 | 做法 |
 | --- | --- | --- | --- | --- |
-| `Coda-0.1.7-Plugins-v99.ipa` | 官方 0.1.7 源码 | 110 | 六条齐全 | 源码编译后再注入，推荐日常使用 |
-| `Coda-0.1.8-beta1-Plugins-v99.ipa` | 官方 0.1.8-beta1 IPA | 109 | 暂不支持 | 官方未公开 0.1.8 源码，二进制注入 |
+| `Coda-0.1.7-Plugins-v100.ipa` | 官方 0.1.7 源码 | 110 | 六条齐全 | 源码编译后再注入，推荐日常使用 |
+| `Coda-0.1.8-beta1-Plugins-v100.ipa` | 官方 0.1.8-beta1 IPA | 109 | 暂不支持 | 官方未公开 0.1.8 源码，二进制注入 |
 
 两个包都没有签名，使用 TrollStore、AltStore、SideStore 或 Sideloadly 重签安装即可。
 
 > 说明：0.1.8 包没有宿主源码，无法加入快捷指令、宿主桥与真实频谱桥；实时活动的频谱会回退到预设节奏，收藏与隔空播放等宿主桥能力也暂不可用。想要完整体验，请选 0.1.7 包。
 
 > 重要：Coda「设置 → 通用 → 允许与其他应用同时播放」需要保持关闭（默认关闭）。开启后 iOS 会把 Coda 当作混音 App，系统原生锁屏控件、灵动岛和 CarPlay 播放器都不会显示或会变灰。
+
+## 零散资产怎么放。
+
+Release 里除整包 IPA 外，还附带可直接替换的零散插件。按下面的对应关系放置：
+
+- **灵动岛实时活动**：`CodaLiveActivity.dylib` 放 `Frameworks/`；扩展包 `CodaLiveActivity.appex.zip` 解压后把 `.appex` 放 `PlugIns/`。
+- **CodaTweak**：`CodaTweak.dylib` 放 `Frameworks/`；小组件扩展包 `CodaWidget-v2.0.appex.zip` 解压后把 `CodaWidget.appex` 放 `PlugIns/`。
+- **插件收纳 / 车机播放 / 底栏圆形封面**：对应同名 `.dylib` 放 `Frameworks/`。
+- **歌词增强**：`CodaLyrics.dylib` 放 App 根目录。
+- `Metadata.appintents.zip` 与 `CodaIntents.dylib` 为快捷指令配套文件。
+
+单独替换 `.appex` 后请用同一证书重签主 App 与扩展；小组件需要在系统「添加小组件」里搜索 Coda 添加。
 
 ## 把正在听的歌，带到锁屏、灵动岛和 CarPlay。
 
@@ -130,13 +143,14 @@ docs/                    技术说明与逆向分析
 4. 0.1.8 包内的插件基于 0.1.7 编译，通过运行时方法交换挂载，属于实验性兼容，个别开关可能无效。
 5. 0.1.8 官方包原有的 `_CodeSignature` 在注入后已删除，安装前必须重新签名。
 6. 动态封面相关技术说明保留在 `docs/dynamic-cover.md`，仅作存档，当前构建不再注入。
+7. `CodaWidget-v2.0.appex.zip` 为 CodaTweak 上游预编译小组件扩展，单独替换时需与主 App 使用同一签名重签，并保留 `PlugIns/CodaWidget.appex`。
 
 ## 下载与安装
 
 前往 [Releases](https://github.com/lanrenwanji/coda-plugins/releases) 下载最新版本：
 
 - **TrollStore**：直接安装未签名 IPA，插件与实时活动扩展可完整使用。
-- **AltStore / SideStore / Sideloadly**：使用自己的证书重签，务必保留 `PlugIns/CodaPluginsLiveActivity.appex`。
+- **AltStore / SideStore / Sideloadly**：使用自己的证书重签，务必保留 `PlugIns/CodaLiveActivity.appex` 与 `PlugIns/CodaWidget.appex`。
 - 安装完成后先打开 Coda，确认插件收纳出现在设置页；实时活动需要在系统设置中允许「实时活动」，并关闭 Coda 设置里的「允许与其他应用同时播放」。
 
 ## 鸣谢
@@ -146,7 +160,7 @@ docs/                    技术说明与逆向分析
 | [Wow-CaiCai/Coda](https://github.com/Wow-CaiCai/Coda) | Coda 本体、注入目标与实现参照，AGPL-3.0 |
 | [xxbcf/Coda](https://github.com/xxbcf/Coda)（`official-live` 分支） | 车机播放、实时活动、播放歌单桥接的方法来源 |
 | [GJY1026/coda-lyrics](https://github.com/GJY1026/coda-lyrics) | 歌词增强 |
-| [meizijiu-18/CodaTweak](https://github.com/meizijiu-18/CodaTweak) | CodaTweak v2.0 |
+| [meizijiu-18/CodaTweak](https://github.com/meizijiu-18/CodaTweak) | CodaTweak v2.0 与 CodaWidget 小组件 |
 | [kang12138250-byte/coda-dynamic-cover](https://github.com/kang12138250-byte/coda-dynamic-cover) | 动态封面参考（当前不注入） |
 | [kang12138250-byte/CodaAudioFX](https://github.com/kang12138250-byte/CodaAudioFX) | 音效增强参考（当前不注入） |
 
