@@ -64,6 +64,9 @@ $(BUILD)/CodaHostBridge.o: Sources/LiveActivity/CodaHostBridge.m | $(BUILD)
 $(BUILD)/CodaLiveHostNotify.o: Sources/LiveActivity/CodaLiveHostNotify.m | $(BUILD)
 	clang $(CFLAGS) -c -o $@ $<
 
+$(BUILD)/CodaNowPlayingGuard.o: Sources/LiveActivity/CodaNowPlayingGuard.m | $(BUILD)
+	clang $(CFLAGS) -c -o $@ $<
+
 $(BUILD)/CodaLiveActivity.dylib: Sources/LiveActivity/CodaPluginsActivityAttributes.swift \
                                  Sources/LiveActivity/CodaLiveActivity.swift \
                                  Sources/LiveActivity/CodaLyricBatch.swift \
@@ -73,6 +76,7 @@ $(BUILD)/CodaLiveActivity.dylib: Sources/LiveActivity/CodaPluginsActivityAttribu
                                  $(BUILD)/CodaArtworkCapture.o \
                                  $(BUILD)/CodaHostBridge.o \
                                  $(BUILD)/CodaLiveHostNotify.o \
+                                 $(BUILD)/CodaNowPlayingGuard.o \
                                  $(BUILD)/Bootstrap.o | $(BUILD)
 	swiftc $(SWIFTFLAGS) -module-name CodaPluginsLiveActivityV2 -emit-library -o $@ \
 		Sources/LiveActivity/CodaPluginsActivityAttributes.swift \
@@ -84,8 +88,9 @@ $(BUILD)/CodaLiveActivity.dylib: Sources/LiveActivity/CodaPluginsActivityAttribu
 		$(BUILD)/CodaArtworkCapture.o \
 		$(BUILD)/CodaHostBridge.o \
 		$(BUILD)/CodaLiveHostNotify.o \
+		$(BUILD)/CodaNowPlayingGuard.o \
 		$(BUILD)/Bootstrap.o \
-		-framework UIKit -framework MediaPlayer -framework ActivityKit -framework AppIntents -framework CoreLocation \
+		-framework UIKit -framework MediaPlayer -framework AVFoundation -framework ActivityKit -framework AppIntents -framework CoreLocation \
 		-Xlinker -install_name -Xlinker @rpath/CodaLiveActivity.dylib
 
 intents: $(BUILD)/CodaIntents.dylib

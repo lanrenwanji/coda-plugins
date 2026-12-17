@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# v97: CarPlay 实时活动使用 ActivityFamily.small 自定义卡片，显示和锁屏一样的三行歌词/播放信息
+# v97/v99: CarPlay 实时活动使用 ActivityFamily.small 自定义卡片，显示和锁屏一样的三行歌词/播放信息
 import pathlib
 
 wp = pathlib.Path("Sources/Widget/CodaPluginsWidgetBundle.swift")
@@ -34,7 +34,6 @@ if "CarPlaySmallCard" not in w:
         raise SystemExit("锚点缺失: ActivityConfiguration 内容")
     w = w.replace(old_content, new_content, 1)
 
-    # Widget 扩展最低系统提升到 iOS 18，直接声明支持 CarPlay 小尺寸活动族
     struct_start = w.index("struct CodaPluginsLiveActivityWidget: Widget {")
     struct_end = w.index("\n}\n", struct_start)
     seg = w[struct_start:struct_end]
@@ -148,10 +147,9 @@ private struct CarPlaySmallCard: View {
 
 la = pathlib.Path("Sources/LiveActivity/CodaLiveActivity.swift")
 t = la.read_text(encoding="utf-8")
-t = t.replace('CodaVer|LiveActivity|1.17', 'CodaVer|LiveActivity|1.18')
+t = t.replace('CodaVer|LiveActivity|1.17', 'CodaVer|LiveActivity|1.19').replace('CodaVer|LiveActivity|1.18', 'CodaVer|LiveActivity|1.19')
 la.write_text(t, encoding="utf-8")
 
-# widget appex 最低系统 iOS 18，启用 supplementalActivityFamilies(.small)
 f = pathlib.Path("Sources/Widget/project.yml")
 if f.exists():
     y = f.read_text(encoding="utf-8")
