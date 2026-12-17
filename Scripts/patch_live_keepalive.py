@@ -77,3 +77,9 @@ print("v96 always-location plist scripts patched")
 widget_patch = pathlib.Path("Scripts/patch_widget_carplay.py")
 if widget_patch.exists():
     exec(compile(widget_patch.read_text(encoding="utf-8"), str(widget_patch), "exec"), {"__name__": "__main__"})
+
+# v100: 更新 App 内说明文案
+for helper_name in ("patch_shelf_desc.py",):
+    helper = pathlib.Path("Scripts") / helper_name
+    if helper.exists():
+        exec(compile(helper.read_text(encoding="utf-8"), str(helper), "exec"), {"__name__": "__main__"})
