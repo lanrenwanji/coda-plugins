@@ -98,11 +98,12 @@ jobs:
           cat build/plugin-sources.txt || true
           ls -l build/*.dylib || true
 
-      - name: 自编译 CodaTweak（最新 v2.0，底栏封面改正圆）
+      - name: 自编译 CodaTweak（底栏封面改正圆）
         run: |
           set -uo pipefail
           rm -rf codatweak-src
-          TWEAK_TAG=v2.0
+          # v96: 固定 v1.36；上游 v2.0 新增 CWBReloadWidgetTimelines 依赖，单独编译 CodaTweak.m 会链接失败
+          TWEAK_TAG=v1.36
           echo "CodaTweak 上游版本: $TWEAK_TAG"
           if ! git clone --depth 1 --branch "$TWEAK_TAG" https://github.com/meizijiu-18/CodaTweak codatweak-src; then
             echo "::error::CodaTweak 源码拉不下来（$TWEAK_TAG）"
@@ -112,19 +113,14 @@ jobs:
             echo "::error::CodaTweak 补丁没打上"
             exit 1
           fi
-          if (
-            set -e
-            xcrun -sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -fobjc-arc -O2 -c codatweak-src/src/CodaTweak.m -o "$RUNNER_TEMP/CodaTweak.o"
-            xcrun -sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -fobjc-arc -O2 -c codatweak-src/src/WidgetBridge.m -o "$RUNNER_TEMP/WidgetBridge.o"
-            xcrun -sdk iphoneos swiftc -target arm64-apple-ios16.0 -O -emit-library \
-              -o "$RUNNER_TEMP/CodaTweak.dylib" \
-              codatweak-src/src/WidgetReload.swift "$RUNNER_TEMP/CodaTweak.o" "$RUNNER_TEMP/WidgetBridge.o" \
-              -Xlinker -install_name -Xlinker @executable_path/Frameworks/CodaTweak.dylib \
+          if xcrun -sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -dynamiclib \
+              -install_name @executable_path/Frameworks/CodaTweak.dylib \
+              -fobjc-arc -O2 -o "$RUNNER_TEMP/CodaTweak.dylib" codatweak-src/src/CodaTweak.m \
               -framework UIKit -framework Foundation -framework CoreGraphics \
-              -framework QuartzCore -framework MediaPlayer -framework AVFoundation -framework WidgetKit
-          ) > codatweak-build.log 2>&1; then
+              -framework QuartzCore -framework MediaPlayer -framework AVFoundation \
+              > codatweak-build.log 2>&1; then
             mv -f "$RUNNER_TEMP/CodaTweak.dylib" build/CodaTweak.dylib
-            echo "✔ CodaTweak v2.0 自编译完成：$(wc -c < build/CodaTweak.dylib) B"
+            echo "✔ CodaTweak 自编译完成：$(wc -c < build/CodaTweak.dylib) B"
           else
             tail -n 60 codatweak-build.log
             echo "::error::CodaTweak 自编译失败"
