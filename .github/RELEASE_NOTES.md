@@ -9,3 +9,4 @@
 > 重要：Coda「设置 → 通用 → 允许与其他应用同时播放」默认为关闭，请保持关闭；开启后 iOS 会把 Coda 当作混音 App，系统原生锁屏控件、灵动岛和 CarPlay 播放器都不会显示或变灰。
 
 安装包：`Coda-0.1.7-Plugins-v100.ipa`（推荐）与 `Coda-0.1.8-beta1-Plugins-v100.ipa`，另有零散 dylib / appex 供单独替换。
+
