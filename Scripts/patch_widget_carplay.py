@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# v97: CarPlay 实时活动使用 ActivityFamily.small 自定义卡片，显示和锁屏一样的三行歌词/播放信息
+# v97 (retry1): CarPlay 实时活动使用 ActivityFamily.small 自定义卡片，显示和锁屏一样的三行歌词/播放信息
 import pathlib
 
 wp = pathlib.Path("Sources/Widget/CodaPluginsWidgetBundle.swift")
