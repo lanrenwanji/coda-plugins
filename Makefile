@@ -1,10 +1,14 @@
 ROOT := $(shell pwd)
 SDK ?= $(shell xcrun --sdk iphoneos --show-sdk-path)
-TARGET := arm64-apple-ios16.2
+# 普通 dylib 最低 iOS 16.0；实时活动宿主使用 iOS 16.2 ActivityKit API
+TARGET := arm64-apple-ios16.0
+LIVE_TARGET := arm64-apple-ios16.2
 BUILD := $(ROOT)/build
 
 CFLAGS := -target $(TARGET) -isysroot $(SDK) -fobjc-arc -O2 -Wall
 SWIFTFLAGS := -target $(TARGET) -sdk $(SDK) -O -swift-version 5
+LIVE_CFLAGS := -target $(LIVE_TARGET) -isysroot $(SDK) -fobjc-arc -O2 -Wall
+LIVE_SWIFTFLAGS := -target $(LIVE_TARGET) -sdk $(SDK) -O -swift-version 5
 
 .PHONY: all dylibs widget intents clean
 
@@ -53,16 +57,16 @@ $(BUILD)/CodaArtRound.dylib: Sources/ArtRound/CodaArtRound.m | $(BUILD)
 		-o $@ $<
 
 $(BUILD)/Bootstrap.o: Sources/LiveActivity/Bootstrap.c | $(BUILD)
-	clang $(CFLAGS) -c -o $@ $<
+	clang $(LIVE_CFLAGS) -c -o $@ $<
 
 $(BUILD)/CodaArtworkCapture.o: Sources/LiveActivity/CodaArtworkCapture.m | $(BUILD)
-	clang $(CFLAGS) -c -o $@ $<
+	clang $(LIVE_CFLAGS) -c -o $@ $<
 
 $(BUILD)/CodaHostBridge.o: Sources/LiveActivity/CodaHostBridge.m | $(BUILD)
-	clang $(CFLAGS) -c -o $@ $<
+	clang $(LIVE_CFLAGS) -c -o $@ $<
 
 $(BUILD)/CodaLiveHostNotify.o: Sources/LiveActivity/CodaLiveHostNotify.m | $(BUILD)
-	clang $(CFLAGS) -c -o $@ $<
+	clang $(LIVE_CFLAGS) -c -o $@ $<
 
 $(BUILD)/CodaLiveActivity.dylib: Sources/LiveActivity/CodaPluginsActivityAttributes.swift \
                                  Sources/LiveActivity/CodaLiveActivity.swift \
@@ -74,7 +78,7 @@ $(BUILD)/CodaLiveActivity.dylib: Sources/LiveActivity/CodaPluginsActivityAttribu
                                  $(BUILD)/CodaHostBridge.o \
                                  $(BUILD)/CodaLiveHostNotify.o \
                                  $(BUILD)/Bootstrap.o | $(BUILD)
-	swiftc $(SWIFTFLAGS) -module-name CodaPluginsLiveActivityV2 -emit-library -o $@ \
+	swiftc $(LIVE_SWIFTFLAGS) -module-name CodaPluginsLiveActivityV2 -emit-library -o $@ \
 		Sources/LiveActivity/CodaPluginsActivityAttributes.swift \
 		Sources/LiveActivity/CodaLiveActivity.swift \
 		Sources/LiveActivity/CodaLyricBatch.swift \
