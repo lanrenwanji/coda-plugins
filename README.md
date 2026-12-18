@@ -5,7 +5,11 @@
 <p align="center">为 Coda（iPhone / iPad 原生 SwiftUI 音乐客户端）准备的插件发行版。</p>
 
 <p align="center">
-  iOS / iPadOS 16+ · 未签名 IPA · TrollStore / 自签 · 开源免费
+  iOS / iPadOS 16.0+（Coda 本体）· 插件 16.2+ · 灵动岛 / CarPlay 扩展 18.0+ · CodaWidget 小组件 17.0+
+</p>
+
+<p align="center">
+  整包 IPA 含实时活动扩展，建议 iOS / iPadOS 18.0+ 使用 · 未签名 · TrollStore / 自签 · 开源免费
 </p>
 
 <p align="center">
@@ -17,6 +21,19 @@
 Coda 本体已经把手势、歌词与封面流做得很完整。这个仓库做的事很简单：在不改动官方 App 源码结构的前提下，把插件收纳、车机自动播放、锁屏 / 灵动岛 / CarPlay 实时活动、六条系统快捷指令，以及社区里的歌词与增强插件，统一注入到同一个安装包里。
 
 所有插件以 `dylib` 与 WidgetKit `appex` 的形式随包发布，不经过 App Store，也不需要越狱。
+
+## 系统版本要求
+
+| 组件 | 最低系统 | 说明 |
+| --- | --- | --- |
+| **Coda 本体**（0.1.7 / 0.1.8-beta1） | iOS / iPadOS 16.0+ | 主程序 Info.plist 的 MinimumOSVersion 为 16.0 |
+| **本仓库 dylib 插件**（插件收纳 / 车机播放 / 实时活动 / 底栏圆形封面等） | iOS / iPadOS 16.2+ | Makefile 按 `arm64-apple-ios16.2` 编译 |
+| **CodaTweak v2.0** | iOS / iPadOS 16.0+ | 构建时按 iOS 16.0 目标编译 |
+| **CodaLiveActivity.appex**（锁屏 / 灵动岛 / CarPlay 卡片扩展） | iOS / iPadOS 18.0+ | 为支持 CarPlay 小尺寸活动卡片，扩展最低系统已提升到 18.0 |
+| **CodaWidget-v2.0.appex**（CodaTweak 播放器小组件） | iOS / iPadOS 17.0+ | 上游扩展包 Info.plist 的 MinimumOSVersion 为 17.0 |
+| **整包 IPA** | iOS / iPadOS 18.0+（推荐） | 包内嵌 CodaLiveActivity.appex，低于 18.0 时实时活动 / CarPlay 小卡片不保证可用 |
+
+简单说：**Coda 本体能装到 iOS 16.0，dylib 插件要求 16.2，CodaTweak 小组件要求 17.0；想要锁屏 / 灵动岛 / CarPlay 实时活动完整功能，请使用 iOS 18.0+。**
 
 ## 一次安装，把车机、锁屏和 CarPlay 都补齐。
 
@@ -144,13 +161,14 @@ docs/                    技术说明与逆向分析
 5. 0.1.8 官方包原有的 `_CodeSignature` 在注入后已删除，安装前必须重新签名。
 6. 动态封面相关技术说明保留在 `docs/dynamic-cover.md`，仅作存档，当前构建不再注入。
 7. `CodaWidget-v2.0.appex.zip` 为 CodaTweak 上游预编译小组件扩展，单独替换时需与主 App 使用同一签名重签，并保留 `PlugIns/CodaWidget.appex`。
+8. 整包内嵌的实时活动扩展 `CodaPluginsLiveActivity.appex` 最低系统为 iOS 18.0；低于 18.0 时锁屏 / 灵动岛 / CarPlay 小卡片不保证可用。`CodaWidget-v2.0.appex.zip` 最低系统为 iOS 17.0。
 
 ## 下载与安装
 
 前往 [Releases](https://github.com/lanrenwanji/coda-plugins/releases) 下载最新版本：
 
-- **TrollStore**：直接安装未签名 IPA，插件与实时活动扩展可完整使用。
-- **AltStore / SideStore / Sideloadly**：使用自己的证书重签，务必保留 `PlugIns/CodaLiveActivity.appex` 与 `PlugIns/CodaWidget.appex`。
+- **TrollStore**：直接安装未签名 IPA，插件与实时活动扩展可完整使用（实时活动 / CarPlay 完整功能需 iOS 18.0+）。
+- **AltStore / SideStore / Sideloadly**：使用自己的证书重签，务必保留 `PlugIns/CodaLiveActivity.appex` 与 `PlugIns/CodaWidget.appex`（CodaWidget 需 iOS 17.0+）。
 - 安装完成后先打开 Coda，确认插件收纳出现在设置页；实时活动需要在系统设置中允许「实时活动」，并关闭 Coda 设置里的「允许与其他应用同时播放」。
 
 ## 鸣谢

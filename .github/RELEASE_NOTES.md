@@ -1,10 +1,25 @@
 # Coda 插件合集 v2.66（v100）
 
-本次同步更新资产命名与说明，功能与 v99 完全一致：
+本次同步更新资产命名、系统版本要求与说明，功能与 v99 完全一致：
+
+## 最低 iOS 版本
+
+| 组件 | 最低系统 |
+| --- | --- |
+| Coda 本体（0.1.7 / 0.1.8-beta1） | iOS / iPadOS 16.0+ |
+| 本仓库 dylib 插件（插件收纳 / 车机播放 / 实时活动 / 底栏圆形封面等） | iOS / iPadOS 16.2+ |
+| CodaTweak v2.0 | iOS / iPadOS 16.0+ |
+| CodaLiveActivity.appex（锁屏 / 灵动岛 / CarPlay 扩展） | iOS / iPadOS 18.0+ |
+| CodaWidget-v2.0.appex（CodaTweak 小组件） | iOS / iPadOS 17.0+ |
+| 整包 IPA（含实时活动扩展） | 建议 iOS / iPadOS 18.0+ |
+
+> 低于 iOS 18.0 时实时活动 / CarPlay 小卡片不保证可用；低于 iOS 17.0 时 CodaWidget 小组件不可用。
+
+## 本次更新
 
 - 新增 `CodaWidget-v2.0.appex.zip`（CodaTweak v2.0 小组件扩展包），与 `CodaTweak.dylib` 配套放在 CodaTweak 下。
 - 灵动岛扩展资产由 `CodaPluginsLiveActivity.appex.zip` 改名为 `CodaLiveActivity.appex.zip`，与 `CodaLiveActivity.dylib` 相邻。
-- README 已同步更新：插件版本、CarPlay 小卡片、零散资产说明、检测更新逐行说明，以及「设置 → 通用 → 允许与其他应用同时播放」必须关闭的提醒。
+- README 已同步更新：系统版本要求、插件版本、CarPlay 小卡片、零散资产说明、检测更新逐行说明，以及「设置 → 通用 → 允许与其他应用同时播放」必须关闭的提醒。
 - App 内「灵动岛 / 锁屏实时活动」与实时活动插件说明已补充 CarPlay 仪表盘卡片与上述设置注意事项。
 - 沿用 v99 的全部内容：CarPlay 小尺寸活动族（三行歌词 / 封面 / 歌名歌手 / 声纹）、CodaTweak v2.0、Now Playing 看门狗与 v96 全部修复。
 
