@@ -27,13 +27,18 @@ Coda 本体已经把手势、歌词与封面流做得很完整。这个仓库做
 | 组件 | 最低系统 | 说明 |
 | --- | --- | --- |
 | **Coda 本体**（0.1.7 / 0.1.8-beta1） | iOS / iPadOS 16.0+ | 主程序 Info.plist 的 MinimumOSVersion 为 16.0 |
-| **本仓库 dylib 插件**（插件收纳 / 车机播放 / 实时活动 / 底栏圆形封面等） | iOS / iPadOS 16.2+ | Makefile 按 `arm64-apple-ios16.2` 编译 |
-| **CodaTweak v2.0** | iOS / iPadOS 16.0+ | 构建时按 iOS 16.0 目标编译 |
+| **CodaPluginShelf.dylib**（插件收纳） | iOS / iPadOS 16.2+ | 设置页统一入口、插件列表、联网检测更新 |
+| **CodaAutoPlay.dylib**（车机播放） | iOS / iPadOS 16.2+ | 上车自动续播、蓝牙与车机路由切换补播放 |
+| **CodaLiveActivity.dylib**（灵动岛实时活动宿主） | iOS / iPadOS 16.2+ | 只负责宿主侧活动与歌词推送；配套扩展见下表，完整功能需 18.0+ |
+| **CodaArtRound.dylib**（底栏圆形封面） | iOS / iPadOS 16.2+ | 底栏播放器圆形封面样式 |
+| **CodaIntents.dylib**（快捷指令宿主桥） | iOS / iPadOS 16.2+ | 六条快捷指令的宿主桥，仅 0.1.7 包提供 |
+| **CodaTweak.dylib**（CodaTweak v2.0） | iOS / iPadOS 16.0+ | 多平台账号与播放增强、播放器小组件桥接、诊断页 |
+| **CodaLyrics.dylib**（歌词增强 1.76+） | iOS / iPadOS 16.0+ | 七源歌词、AMLL 逐字、翻译与罗马音 |
 | **CodaLiveActivity.appex**（锁屏 / 灵动岛 / CarPlay 卡片扩展） | iOS / iPadOS 18.0+ | 为支持 CarPlay 小尺寸活动卡片，扩展最低系统已提升到 18.0 |
 | **CodaWidget-v2.0.appex**（CodaTweak 播放器小组件） | iOS / iPadOS 17.0+ | 上游扩展包 Info.plist 的 MinimumOSVersion 为 17.0 |
 | **整包 IPA** | iOS / iPadOS 18.0+（推荐） | 包内嵌 CodaLiveActivity.appex，低于 18.0 时实时活动 / CarPlay 小卡片不保证可用 |
 
-简单说：**Coda 本体能装到 iOS 16.0，dylib 插件要求 16.2，CodaTweak 小组件要求 17.0；想要锁屏 / 灵动岛 / CarPlay 实时活动完整功能，请使用 iOS 18.0+。**
+简单说：**Coda 本体、CodaTweak、歌词增强支持 iOS 16.0+；插件收纳、车机播放、实时活动宿主、底栏圆形封面、快捷指令桥要求 iOS 16.2+；CodaWidget 小组件要求 iOS 17.0+；锁屏 / 灵动岛 / CarPlay 实时活动扩展及整包推荐使用 iOS 18.0+。**
 
 ## 一次安装，把车机、锁屏和 CarPlay 都补齐。
 
