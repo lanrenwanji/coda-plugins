@@ -38,7 +38,7 @@ for scheme in ("coda", "coda-plugins", "coda-plugins-x"):
     if not any(isinstance(e, dict) and scheme in (e.get("CFBundleURLSchemes") or []) for e in types):
         types.append({"CFBundleURLName": app_id, "CFBundleURLSchemes": [scheme]})
 info["CFBundleURLTypes"] = types
-info["CFBundleVersion"] = "109"
+info["CFBundleVersion"] = "110"
 with open(os.path.join(APP, "Info.plist"), "wb") as fh: plistlib.dump(info, fh, fmt=plistlib.FMT_BINARY)
 sig = os.path.join(APP, "_CodeSignature")
 if os.path.isdir(sig): shutil.rmtree(sig)

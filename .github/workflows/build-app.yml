@@ -22,7 +22,7 @@ env:
   PINNED_XCODE: /Applications/Xcode_26.3.app/Contents/Developer
   CODA_TAG: v0.1.7
   CODA_VERSION: "0.1.7"
-  CODA_BUILD: "110"
+  CODA_BUILD: "111"
 
 jobs:
   ios:
@@ -98,11 +98,11 @@ jobs:
           cat build/plugin-sources.txt || true
           ls -l build/*.dylib || true
 
-      - name: 自编译 CodaTweak（最新 v2.0，底栏封面改正圆）
+      - name: 自编译 CodaTweak（最新 v2.2，底栏封面改正圆）
         run: |
           set -uo pipefail
           rm -rf codatweak-src
-          TWEAK_TAG=v2.0
+          TWEAK_TAG=v2.2
           echo "CodaTweak 上游版本: $TWEAK_TAG"
           if ! git clone --depth 1 --branch "$TWEAK_TAG" https://github.com/meizijiu-18/CodaTweak codatweak-src; then
             echo "::error::CodaTweak 源码拉不下来（$TWEAK_TAG）"
@@ -124,7 +124,7 @@ jobs:
               -framework QuartzCore -framework MediaPlayer -framework AVFoundation -framework WidgetKit
           ) > codatweak-build.log 2>&1; then
             mv -f "$RUNNER_TEMP/CodaTweak.dylib" build/CodaTweak.dylib
-            echo "✔ CodaTweak v2.0 自编译完成：$(wc -c < build/CodaTweak.dylib) B"
+            echo "✔ CodaTweak v2.2 自编译完成：$(wc -c < build/CodaTweak.dylib) B"
           else
             tail -n 60 codatweak-build.log
             echo "::error::CodaTweak 自编译失败"
