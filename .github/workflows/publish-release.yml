@@ -40,9 +40,9 @@ jobs:
           if [ -f dist/CodaPluginsLiveActivity.appex.zip ]; then
             mv dist/CodaPluginsLiveActivity.appex.zip dist/CodaLiveActivity.appex.zip
           fi
-          curl -fsSL --retry 3 --retry-delay 2 -o dist/CodaWidget-v2.0.appex.zip \
-            "https://github.com/meizijiu-18/CodaTweak/releases/download/v2.0/CodaWidget-v2.0.appex.zip"
-          test -s dist/CodaWidget-v2.0.appex.zip
+          curl -fsSL --retry 3 --retry-delay 2 -o dist/CodaWidget-v2.2.appex.zip \
+            "https://github.com/meizijiu-18/CodaTweak/releases/download/v2.2/CodaWidget-v2.2.appex.zip"
+          test -s dist/CodaWidget-v2.2.appex.zip
           ls -lh dist
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release delete "$TAG" -y --cleanup-tag
